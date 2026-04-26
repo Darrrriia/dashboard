@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Интерактивный дашборд с UI-виджетами: задачи, цитаты, погода, курсы валют ЦБ РФ.">
+  <title>Дашборд — Дарья Пищелина</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('dashboard:theme');
+        document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <script type="module" crossorigin src="./assets/index-JsSzl2r8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BEp2Ed7r.css">
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Перейти к виджетам</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="./" aria-label="Дашборд — на главную">
+        <span class="logo__mark" aria-hidden="true">Д</span>
+        <span>Дашборд</span>
+      </a>
+
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Переключить тему">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="dashboard">
+    <section class="toolbar" aria-label="Управление виджетами">
+      <span class="toolbar__label">Добавить виджет:</span>
+      <div class="toolbar__buttons">
+        <button type="button" class="btn btn--primary" data-add-widget="todo">+ Задачи</button>
+        <button type="button" class="btn btn--primary" data-add-widget="quote">+ Цитата</button>
+        <button type="button" class="btn btn--primary" data-add-widget="weather">+ Погода</button>
+        <button type="button" class="btn btn--primary" data-add-widget="currency">+ Курсы</button>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <div class="dashboard__grid" data-dashboard-root>
+        <div class="dashboard__empty" data-empty hidden>
+          <p class="dashboard__empty-title">Пока нет виджетов</p>
+          <p>Используй кнопки выше, чтобы добавить виджет на дашборд.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Дарья Пищелина · СПбГУПТД · группа 4-МЗ-4</span>
+      <span>Виджеты с API: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> и <a href="https://www.cbr-xml-daily.ru" target="_blank" rel="noopener">ЦБ РФ</a></span>
+    </div>
+  </footer>
+</body>
+</html>
